@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siri AI – Voice Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0a0a1a" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" stroke="url(#g1)" stroke-width="2"/>
+          <path d="M9 14c0-2.76 2.24-5 5-5s5 2.24 5 5-2.24 5-5 5" stroke="url(#g1)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="14" cy="14" r="2" fill="url(#g1)"/>
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="28" y2="28">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>Siri AI</span>
+      </div>
+      <div class="status-badge" id="statusBadge">Ready</div>
+    </header>
+
+    <!-- Chat Messages -->
+    <main class="chat-area" id="chatArea">
+      <div class="welcome">
+        <div class="wave-icon">
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+        </div>
+        <h2>Hi, I'm Siri AI</h2>
+        <p>Your cross-platform voice assistant.<br/>Tap the mic or type to get started.</p>
+        <div class="suggestions">
+          <button class="chip" onclick="sendText('What time is it?')">🕐 What time is it?</button>
+          <button class="chip" onclick="sendText('Tell me a joke')">😄 Tell me a joke</button>
+          <button class="chip" onclick="sendText('What\'s the weather today?')">🌤️ Weather</button>
+          <button class="chip" onclick="sendText('Open YouTube')">▶️ Open YouTube</button>
+          <button class="chip" onclick="sendText('Calculate 25 times 4')">🧮 Calculator</button>
+          <button class="chip" onclick="sendText('Search for cats on Google')">🔍 Google Search</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Input Area -->
+    <footer class="input-area">
+      <div class="input-row">
+        <input type="text" id="textInput" placeholder="Ask me anything…" autocomplete="off" />
+        <button class="send-btn" id="sendBtn" onclick="handleSend()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </div>
+      <div class="mic-row">
+        <button class="mic-btn" id="micBtn" onclick="toggleMic()">
+          <div class="mic-rings">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+          </div>
+          <svg class="mic-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+          <span class="mic-label" id="micLabel">Hold to Speak</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
